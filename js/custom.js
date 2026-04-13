@@ -16,10 +16,11 @@
           return new bootstrap.Popover(popoverTriggerEl)
         })
         $("#main-breadcrumbs").find('.views-display-link').remove();
-        $(context).once('view-header-rpi').find('.view-header .views-display-link').each(function () {
+        const element_self = once('view-header-rpi','.view-header .views-display-link', context);
+        $(element_self).each(function () {
           $(this).detach().appendTo("#main-breadcrumbs");
         });
       }
     }
   }
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);
